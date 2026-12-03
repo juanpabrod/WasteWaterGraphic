@@ -1,0 +1,78 @@
+:root {
+  --bg: #f5f8fa; --panel: #ffffff; --text: #12303d; --muted: #5d7480;
+  --bar: #1f7a8c; --bar-hover: #e07a1f; --grid: #dbe5ea;
+  /* One colour per treatment level, used for bar segments and the legend */
+  --level-primary: #e3a13a; --level-secondary: #1f7a8c; --level-advanced: #274c8c; --level-other: #8a9ba5;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1d25; --panel: #14272f; --text: #e4eef2; --muted: #93abb6;
+    --bar: #4db6c9; --bar-hover: #f0953f; --grid: #26404b;
+    --level-primary: #f0b254; --level-secondary: #4db6c9; --level-advanced: #7b9be0; --level-other: #7e929c;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2rem 1.25rem 3rem;
+  background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .25rem; letter-spacing: -0.02em; }
+.sub { color: var(--muted); margin: 0 0 1.5rem; }
+section { background: var(--panel); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+h2 { font-size: 1.05rem; margin: 0 0 .75rem; }
+.chart { overflow-x: auto; }
+.chart.tall { max-height: 640px; overflow-y: auto; }
+svg text { fill: var(--muted); font-size: 12px; }
+svg .domain { stroke: var(--grid); }
+svg .tick line { stroke: var(--grid); }
+/* Each treatment level sets a colour variable (--c). Bar segments use it as their
+   fill and legend swatches use it as their background, so they always match. */
+.level-primary   { --c: var(--level-primary); }
+.level-secondary { --c: var(--level-secondary); }
+.level-advanced  { --c: var(--level-advanced); }
+.level-other     { --c: var(--level-other); }
+.bar { fill: var(--c); }
+
+/* Hovering a segment outlines it. app.js also adds .highlight to every segment of
+   the country whose NAME you hover, in both country charts at once. */
+.bar:hover, .bar.highlight { stroke: var(--text); stroke-width: 1.5px; }
+
+/* Country charts can be clicked to zoom, so bars show a pointer cursor */
+.zoomable .bar { cursor: pointer; }
+/* Bars that run off the edge of a zoomed chart are faded */
+.bar.clipped { opacity: .55; }
+
+/* The "Reset zoom" button and its note, shown only while zoomed */
+.zoom-bar { display: flex; align-items: center; gap: .75rem; min-height: 2rem; margin-bottom: 1rem; font-size: .9rem; color: var(--muted); }
+.zoom-bar button { font: inherit; padding: .25rem .7rem; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--grid); background: var(--panel); color: var(--text); }
+.zoom-bar button:hover { border-color: var(--text); }
+
+/* Legend above the charts */
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 0; margin: 0 0 1.25rem; font-size: .9rem; color: var(--muted); }
+.swatch { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .4rem; vertical-align: -1px; background: var(--c); }
+
+/* Country names on the left of the charts: pointer cursor and a text colour
+   change hint that they can be hovered. */
+.country-axis .tick text { cursor: pointer; }
+.country-axis .tick text:hover { fill: var(--text); font-weight: 600; }
+/* The country you zoomed to stays bold and full-contrast until you zoom out */
+.country-axis .tick text.selected { fill: var(--text); font-weight: 700; }
+
+/* The floating tooltip. pointer-events: none stops it from blocking the mouse. */
+#tip {
+  position: fixed; pointer-events: none; opacity: 0;
+  background: var(--text); color: var(--bg);
+  padding: .5rem .7rem; border-radius: 4px; font-size: .85rem;
+  line-height: 1.4; max-width: 280px;
+  transition: opacity .1s;
+}
+#tip strong { display: block; margin-bottom: .25rem; }   /* tooltip title (country name) */
+#tip .row { display: flex; justify-content: space-between; gap: 1rem; }
+#tip .row span:last-child { font-variant-numeric: tabular-nums; }
+#tip .row.strong { font-weight: 700; }     /* the level/number of the segment you are hovering */
+#tip .sub { margin-top: .35rem; opacity: .75; }           /* small section heading */
