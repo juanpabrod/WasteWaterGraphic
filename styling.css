@@ -1,0 +1,189 @@
+/* colors */
+:root {
+  --bg: #f5f8fa;
+  --panel: #ffffff;
+  --text: #12303d;
+  --muted: #5d7480;
+  --bar: #1f7a8c;
+  --bar-hover: #e07a1f;
+  --grid: #dbe5ea;
+  --level-primary: #13611f;
+  --level-secondary: #1d952f;
+  --level-advanced: #31fa4f;
+  --level-other: #8a9ba5;
+  color-scheme: light;
+}
+/* for page background*/
+body {
+  margin: 0;
+  padding: 2rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* centers content and limits its length to 960 pixels*/
+main {max-width: 960px;
+  margin: 0 auto; }
+/* page title */
+h1 {font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 .25rem;
+  letter-spacing: -0.02em; }
+/* styles intro stuff*/
+.sub {
+  color: var(--muted);
+  margin: 0 0 1.5rem;}
+/* formats chart */
+section {background: var(--panel);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem; }
+/* styles chart headers */
+h2 {
+  font-size: 1.05rem; 
+  margin: 0 0 .75rem;}
+/* chart 3 logic if more values were involved*/
+.chart {
+  overflow-x: auto;}
+/* makes chart 2 and 3 have a max height and adds an up and down scroll bar*/
+.chart.tall {
+  max-height: 640px;
+  overflow-y: auto;}
+/* mutes the colors of axises */
+svg text {
+  fill: var(--muted);
+  font-size: 12px;}
+/* colors axis line */
+svg .domain {
+  stroke: var(--grid);}
+/* colors individual tick lines */
+svg .tick line {
+  stroke: var(--grid);}
+/* colors the different treatment buttons*/
+.level-primary   { --c: var(--level-primary);}
+.level-secondary { --c: var(--level-secondary);}
+.level-advanced  { --c: var(--level-advanced);}
+.level-other     { --c: var(--level-other);}
+/* colors the bars depending on its treatment level*/
+.bar {
+  fill: var(--c);}
+/* adds border to bar when hovered */
+.bar:hover, .bar.highlight {
+  stroke: var(--text);
+  stroke-width: 1.5px;}
+/* allows bars to be clickable */
+.zoomable .bar {
+  cursor: pointer;}
+/* fades bars not in focus */
+.bar.dimmed {
+  opacity: .2;}
+/* clips bars to fit in graph */
+.bar.clipped {
+  opacity: .55;}
+/* allows zoom reset button to appear when zoomed in with note*/
+.zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2rem;
+  margin-bottom: 1rem;
+  font-size: .9rem;
+  color:
+  var(--muted);}
+/* zoom button */
+.zoom-bar button {
+  font: inherit;
+  padding: .25rem .7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--grid);
+  background: var(--panel);
+  color: var(--text); }
+/* adds dark border to button on hover*/
+.zoom-bar button:hover {
+  border-color: var(--text);}
+/* lays out the positioning of the legend treatment buttons*/
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 1.25rem; 
+  padding: 0;
+  margin: 0 0 1.25rem;
+  font-size: .9rem;
+  color: var(--muted);}
+/* legend button styling*/
+.legend-btn {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .55rem;
+  border: 1px solid transparent;
+  border-radius: 4px;}
+  /* legend hover*/
+.legend-btn:hover {
+  border-color:
+  var(--grid); }
+  /* legend button when pressed */
+.legend-btn.active {
+  border-color: var(--text);
+  color: var(--text);
+  font-weight: 600; }
+/* italicizes the hint for clicking a button */
+.legend-hint {
+  font-style: italic;
+  opacity: .8; }
+/* makes small colored square for the legend buttons to see the color*/
+.swatch { 
+  display: inline-block; 
+  width: .8rem; 
+  height: .8rem; 
+  border-radius: 2px; 
+  margin-right: .4rem; 
+  vertical-align: -1px; 
+  background: var(--c); }
+/* allows country names to be clicked */
+.country-axis .tick text { 
+  cursor: pointer; }
+/* makes the names bold when hovered over */
+.country-axis .tick text:hover { 
+  fill: var(--text); 
+  font-weight: 600;}
+/* makes country names bold when selected */
+.country-axis .tick text.selected { 
+  fill: var(--text); 
+  font-weight: 700;}
+/* floating box that invisible until it begins highlighting a bar or country*/
+#tip {
+  position: fixed; 
+  pointer-events: none;
+  opacity: 0;
+  background: var(--text); 
+  color: var(--bg);
+  padding: .5rem .7rem; 
+  border-radius: 4px; 
+  font-size: .85rem;
+  line-height: 1.4; 
+  max-width: 280px;
+  transition: opacity .1s;}
+/* is for boldening country name*/
+#tip strong {
+  display: block;
+  margin-bottom: .25rem;}
+/* puts label on left and value on right */
+#tip .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;}
+/* equally spaces out digits*/
+#tip .row span:last-child {
+  font-variant-numeric: tabular-nums; }
+/* boldens the name when hovered */
+#tip .row.strong {
+  font-weight: 700;}
+/* styles small headings inside the tool tip*/
+#tip .sub {
+  margin-top: .35rem; 
+  opacity: .75;}
